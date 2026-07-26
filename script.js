@@ -4,6 +4,7 @@ function updateClock() {
     let hours = now.getHours();
     let minutes = now.getMinutes();
     let seconds = now.getSeconds();
+    let colon = (seconds % 2 == 0) ? ":" : " ";
     let dayNumber = now.getDay();
     let date = now.getDate();
     let month = now.getMonth();
@@ -60,7 +61,7 @@ function updateClock() {
     hours = String(hours).padStart(2, '0');
     minutes = String(minutes).padStart(2, '0');
     seconds = String(seconds).padStart(2, '0');
-    document.getElementById("time").innerHTML = hours + ":" + minutes + ":" + seconds + " " + period;
+    document.getElementById("time").innerHTML = hours + colon + minutes + colon + seconds + " " + period;
     document.getElementById("day").innerHTML = days[dayNumber];
     document.getElementById("date").innerHTML = date + " " + months[month] + " " + year;
 }
